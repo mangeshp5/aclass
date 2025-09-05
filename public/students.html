@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Copy from dashboard.html) -->
+        <nav class="sidebar"> ... </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Header (Copy from dashboard.html) -->
+            <header class="header"> ... </header>
+            
+            <section class="page-content">
+                <h1>Student Management</h1>
+                <div class="card">
+                    <h2>Add New Student</h2>
+                   <!-- In public/students.html, inside the "Add New Student" card -->
+<form id="add-student-form" class="basic-form">
+    <!-- Academic Details -->
+    <input type="text" name="name" placeholder="Student Full Name" required>
+    <input type="text" name="studentId" placeholder="Student ID (e.g., S101)" required>
+    <input type="text" name="contact" placeholder="Contact Number" required>
+    <select name="batch" id="batch-select" required><option value="">Loading batches...</option></select>
+    <input type="number" name="totalFees" placeholder="Total Course Fees" required>
+    
+    <!-- Login Credential Details -->
+    <hr class="full-width">
+    <h4 class="full-width">Create Login Credentials</h4>
+    <input type="email" name="email" placeholder="Student's Login Email" required>
+    <input type="text" name="password" placeholder="Default Password (min. 6 chars)" required>
+
+    <button type="submit">Add Student & Create Account</button>
+</form>
+                </div>
+
+                <div class="card">
+                    <h2>All Students</h2>
+               <!-- In public/students.html -->
+
+<!-- Update the table header -->
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Batch</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Actions</th> <!-- NEW COLUMN -->
+        </tr>
+    </thead>
+    <tbody id="students-table-body"></tbody>
+</table>
+
+<!-- ================== ADD THIS MODAL AT THE END (before scripts) ================== -->
+<div id="edit-student-modal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Student</h2>
+            <button class="modal-close-btn">✖</button>
+        </div>
+        <form id="edit-student-form" class="basic-form">
+            <input type="hidden" id="edit-student-id" name="id">
+            <input type="text" id="edit-name" name="name" placeholder="Student Full Name" required>
+            <input type="text" id="edit-studentId" name="studentId" placeholder="Student ID" required>
+            <input type="text" id="edit-contact" name="contact" placeholder="Contact Number" required>
+            <select id="edit-batch-select" name="batch" required></select>
+            <input type="number" id="edit-totalFees" name="totalFees" placeholder="Total Course Fees" required>
+            <select id="edit-status" name="status" required>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="dropped">Dropped</option>
+            </select>
+            <button type="submit">Update Student</button>
+        </form>
+    </div>
+</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/students.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

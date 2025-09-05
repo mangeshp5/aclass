@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Tests - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (with "Online Tests" marked as active) -->
+        <nav class="sidebar">...</nav>
+        <main class="main-content">
+            <header class="header">...</header>
+            <section class="page-content">
+                <h1>Online Test Management</h1>
+                <!-- Question Bank Section -->
+                <div class="card">
+                    <h2>Question Bank</h2>
+                    <p>Add multiple questions to the question bank at once.</p>
+                    <div id="question-count-step">
+                        <div class="basic-form inline-form">
+                            <input type="text" id="subject-input" placeholder="Subject (e.g., Physics)" required>
+                            <input type="number" id="num-questions-input" placeholder="# of Questions" min="1" max="50" required>
+                            <button id="generate-forms-btn" class="btn-primary">Generate Question Forms</button>
+                        </div>
+                    </div>
+                    <form id="bulk-add-questions-form" style="display: none;">
+                        <div id="question-forms-container"></div>
+                        <button type="submit" style="margin-top: 20px;">Add All Questions to Bank</button>
+                    </form>
+                </div>
+                <!-- Create Test Section -->
+                <div class="card">
+                    <h2>Create New Online Test</h2>
+                    <form id="create-test-form" class="basic-form">
+                        <input type="text" name="title" placeholder="Test Title" required>
+                        <select name="batch" id="batch-select" required><option value="">-- Select Batch --</option></select>
+                        <input type="number" name="durationMinutes" placeholder="Duration (in minutes)" required>
+                        <input type="datetime-local" name="scheduledFor" required>
+                        <input type="text" id="test-subject-filter" placeholder="Type subject to find questions..." class="full-width">
+                        <div id="question-selection-area" class="checkbox-group full-width">
+                            <h4>Select Questions:</h4>
+                            <p><i>Enter a subject above to load questions.</i></p>
+                        </div>
+                        <button type="submit">Create & Schedule Test</button>
+                    </form>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/online-tests-admin.js"></script>
+</body>
+</html>

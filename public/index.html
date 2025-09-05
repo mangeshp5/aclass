@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo"><span>EduManage Pro</span></div>
+            <h2>Welcome back!</h2>
+            <form id="login-form" class="login-form">
+                <div class="input-group"><label for="email">Email</label><input type="email" id="email" required></div>
+                <div class="input-group"><label for="password">Password</label><input type="password" id="password" required></div>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="/signup.html">Sign up here</a></p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3/build/jwt-decode.min.js"></script>
+    <script src="/js/index.js"></script>
+</body>
+</html>

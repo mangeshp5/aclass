@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Copy from teachers.html, update active class) -->
+        <nav class="sidebar">...</nav>
+
+        <main class="main-content">
+            <!-- Header (Copy from teachers.html) -->
+            <header class="header">...</header>
+            
+            <section class="page-content">
+                <h1>Reports & Analytics</h1>
+                
+                <div class="card">
+                    <h2>Fee Defaulter List</h2>
+                    <p>List of all students with pending fee payments.</p>
+                    <button id="generate-defaulter-report-btn" class="btn-primary">Generate Report</button>
+                    <table class="data-table" style="margin-top: 20px;">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Batch</th>
+                                <th>Contact</th>
+                                <th>Total Fees</th>
+                                <th>Fees Paid</th>
+                                <th>Pending Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="defaulter-report-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Fee Collection Report</h2>
+                    <p>View all fee collections within a specific date range.</p>
+                    <form id="collection-report-form" class="basic-form inline-form">
+                        <input type="date" id="startDate" required>
+                        <input type="date" id="endDate" required>
+                        <button type="submit" class="btn-primary">Generate Report</button>
+                    </form>
+                    <table class="data-table" style="margin-top: 20px;">
+                        <thead>
+                            <tr>
+                                <th>Payment Date</th>
+                                <th>Student Name</th>
+                                <th>Amount Paid</th>
+                                <th>Receipt #</th>
+                            </tr>
+                        </thead>
+                        <tbody id="collection-report-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/reports.js"></script>
+</body>
+</html>

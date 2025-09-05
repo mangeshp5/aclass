@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Verifications - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Admin Sidebar with "Payment Verifications" active -->
+        <nav class="sidebar">
+            <!-- Add your full admin sidebar here -->
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="/dashboard.html">... Dashboard</a></li>
+                    <li><a href="/fees.html">... Fee Management</a></li>
+                    <li class="active"><a href="/payment-verifications.html"><img src="https://api.iconify.design/ic:round-verified-user.svg?color=white"> Payment Verifications</a></li>
+                    <li><a href="/upi-settings.html">... UPI Settings</a></li>
+                    <!-- ... etc ... -->
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Pending Payment Verifications</h1>
+            </header>
+            
+            <section class="page-content">
+                <div class="card">
+                    <h2>Approve Pending Payments</h2>
+                    <p>Verify each transaction in your bank/UPI app using the provided Transaction ID before approving. This action is final.</p>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date Submitted</th>
+                                    <th>Student</th>
+                                    <th>Amount (₹)</th>
+                                    <th>UPI Transaction ID</th>
+                                    <th>Screenshot Proof</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-payments-table">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/payment-verifications.js"></script>
+</body>
+</html>

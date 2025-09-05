@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Test Results - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar with "Exams & Results" marked as active -->
+        <nav class="sidebar">
+             <!-- You can copy the full sidebar from dashboard.html here -->
+             <!-- Make sure the 'Exams & Results' li has class="active" -->
+             <div class="sidebar-menu">
+                <ul>
+                    <li><a href="/dashboard.html">... Dashboard</a></li>
+                    <li><a href="/students.html">... Students</a></li>
+                    <!-- etc. -->
+                    <li class="active"><a href="/exams.html">... Exams & Results</a></li>
+                    <li><a href="/online-tests-admin.html">... Online Tests</a></li>
+                    <!-- etc. -->
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="header"><h1>Online Test Results</h1></header>
+            
+            <section class="page-content">
+                <div class="card">
+                    <h2>View Results by Test</h2>
+                    <div class="basic-form inline-form">
+                        <select id="test-select" required style="flex-grow: 1;">
+                            <option value="">-- Select an Online Test to View Results --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card" id="results-display-card" style="display: none;">
+                    <h2 id="results-title">Test Results</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th>Submitted At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/test-results.js"></script>
+</body>
+</html>

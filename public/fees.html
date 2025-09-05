@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Fee Management - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar & Header (Copy from dashboard.html) -->
+        <nav class="sidebar">...</nav>
+        <main class="main-content">
+            <header class="header">...</header>
+            <section class="page-content">
+                <h1>Fee Management</h1>
+                <div class="card">
+                    <h2>Collect Fee</h2>
+                    <form id="collect-fee-form" class="basic-form">
+                        <select name="student" id="student-select" required><option>Loading students...</option></select>
+                        <input type="number" name="amount" placeholder="Amount" required>
+                        <select name="paymentMethod" required>
+                            <option value="Cash">Cash</option>
+                            <option value="Online">Online</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                        <textarea name="notes" placeholder="Notes (Optional)"></textarea>
+                        <button type="submit">Collect Fee</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>Recent Transactions</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Receipt #</th>
+                                <th>Student</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Method</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fees-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/js/fees.js"></script>
+</body>
+</html>

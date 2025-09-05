@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Batch Management - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Admin Sidebar with "Batch Management" active -->
+        <nav class="sidebar">...</nav>
+        <main class="main-content">
+            <header class="header"><h1>Batch Management</h1></header>
+            
+            <section class="page-content">
+                <div class="card">
+                    <h2>Create New Batch</h2>
+                    <form id="add-batch-form">
+                        <div class="input-group full-width">
+                            <label for="batch-name">Batch Name</label>
+                            <input type="text" id="batch-name" name="name" placeholder="e.g., '12th Grade - Science'" required>
+                        </div>
+
+                        <div id="schedule-rows-container" class="full-width">
+                            <!-- JS will dynamically add schedule rows here -->
+                        </div>
+
+                        <div class="full-width" style="margin-top: 15px;">
+                            <button type="button" id="add-schedule-row-btn" class="btn-secondary">＋ Add Subject to Schedule</button>
+                        </div>
+                        
+                        <hr class="full-width">
+                        <button type="submit" class="btn-primary">Create Batch</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h2>All Batches</h2>
+                    <div id="batches-list-container">Loading...</div>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/batches.js"></script>
+    <!-- In public/batches.html -->
+
+<!-- ================== ADD THIS EDIT BATCH MODAL AT THE END ================== -->
+<div id="edit-batch-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 800px;"> <!-- Wider modal for this form -->
+        <div class="modal-header">
+            <h2>Edit Batch</h2>
+            <button class="modal-close-btn">✖</button>
+        </div>
+        <form id="edit-batch-form">
+            <input type="hidden" id="edit-batch-id" name="id">
+            
+            <div class="input-group full-width">
+                <label for="edit-batch-name">Batch Name</label>
+                <input type="text" id="edit-batch-name" name="name" required>
+            </div>
+
+            <h4 class="full-width" style="margin-top: 20px;">Schedule</h4>
+            <div id="edit-schedule-rows-container" class="full-width">
+                <!-- JS will dynamically add schedule rows here for editing -->
+            </div>
+
+            <div class="full-width" style="margin-top: 15px;">
+                <button type="button" id="edit-add-schedule-row-btn" class="btn-secondary">＋ Add Another Subject</button>
+            </div>
+            
+            <hr class="full-width">
+            <button type="submit" class="btn-primary">Update Batch</button>
+        </form>
+    </div>
+</div>
+
+<!-- This script tag should already be there -->
+<script src="/js/batches.js"></script>
+</body>
+</html>

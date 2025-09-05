@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exams & Results - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar (Copy from another page and update the 'active' class) -->
+        <nav class="sidebar">...</nav>
+
+        <main class="main-content">
+            <header class="header">...</header>
+            
+            <section class="page-content">
+                <h1>Exams & Results</h1>
+
+                <div class="card">
+                    <h2>Create New Exam</h2>
+                    <form id="create-exam-form" class="basic-form">
+                        <input type="text" name="name" placeholder="Exam Name (e.g., Mid-Term)" required>
+                        <select name="batch" id="batch-select" required><option value="">-- Select Batch --</option></select>
+                        <input type="text" name="subject" placeholder="Subject" required>
+                        <input type="date" name="date" required>
+                        <input type="number" name="totalMarks" placeholder="Total Marks" required>
+                        <button type="submit">Create Exam</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Enter or View Results</h2>
+                    <div class="basic-form inline-form">
+                        <select id="exam-select" required><option value="">-- Select an Exam to Enter/View Marks --</option></select>
+                    </div>
+                </div>
+
+                <div class="card" id="results-entry-card" style="display: none;">
+                    <h2 id="results-card-title">Enter Results</h2>
+                    <form id="results-form">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Marks Obtained</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table-body">
+                                <!-- Student rows will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                        <button type="submit" class="btn-primary" style="margin-top: 20px;">Save All Results</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Notification Component Placeholder -->
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/exams.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Management - EduManage Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Admin Sidebar with "Attendance" active -->
+        <nav class="sidebar">...</nav>
+        <main class="main-content">
+            <header class="header"><h1>Attendance Management</h1></header>
+            
+            <section class="page-content">
+                <!-- Section 1: Mark Today's Attendance -->
+                <div class="card">
+                    <h2>Mark Today's Attendance</h2>
+                    <div class="basic-form inline-form">
+                        <select id="mark-batch-select" required><option value="">-- Select a Batch --</option></select>
+                        <input type="date" id="mark-attendance-date" required>
+                        <button id="fetch-students-btn" class="btn-primary">Fetch Students</button>
+                    </div>
+                </div>
+
+                <!-- Hidden Card for Student List (while marking) -->
+                <div class="card" id="student-list-card" style="display: none;">
+                    <h2>Student List for <span id="batch-name-display"></span> on <span id="date-display"></span></h2>
+                    <form id="attendance-form">
+                        <div id="student-list-container"></div>
+                        <button type="submit" class="btn-primary" style="margin-top: 20px;">Save Attendance</button>
+                    </form>
+                </div>
+
+                <hr style="margin: 40px 0;">
+
+                <!-- Section 2: View Attendance Report -->
+                <div class="card">
+                    <h2>View Attendance Report by Date</h2>
+                    <div class="basic-form inline-form">
+                        <select id="report-batch-select" required><option value="">-- Select a Batch --</option></select>
+                        <input type="date" id="report-date-select" required>
+                        <button id="view-report-btn" class="btn-primary">View Report</button>
+                    </div>
+                </div>
+
+                <!-- Hidden Card to Display the Report -->
+                <div class="card" id="report-display-card" style="display: none;">
+                    <h2>Attendance Report for <span id="report-title-date"></span></h2>
+                    <div class="attendance-report-container">
+                        <!-- DEFINITIVE FIX: Add the missing elements with the correct IDs -->
+                        <div class="report-column">
+                            <h3>Present (<span id="present-count">0</span>)</h3>
+                            <ul id="present-list"></ul>
+                        </div>
+                        <div class="report-column">
+                            <h3>Absent (<span id="absent-count">0</span>)</h3>
+                            <ul id="absent-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/attendance.js"></script>
+</body>
+</html>

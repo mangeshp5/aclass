@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ================== ADMIN SIDEBAR ================== -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="https://i.imgur.com/eK1t7jC.png" alt="Logo" class="logo-icon">
+                    <span>EduManage Pro</span><span class="version">v2.0</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="/dashboard.html"><img src="https://api.iconify.design/ic:round-dashboard.svg?color=white"> Dashboard</a></li>
+                    <li><a href="/students.html"><img src="https://api.iconify.design/ic:round-people.svg?color=white"> Students</a></li>
+                    <li><a href="/batches.html"><img src="https://api.iconify.design/ic:round-layers.svg?color=white"> Batch Management</a></li>
+                    <li><a href="/attendance.html"><img src="https://api.iconify.design/ic:round-checklist.svg?color=white"> Attendance</a></li>
+                    <li><a href="/fees.html"><img src="https://api.iconify.design/fa-solid:rupee-sign.svg?color=white"> Fee Management</a></li>
+                    <li><a href="/exams.html"><img src="https://api.iconify.design/ic:round-bar-chart.svg?color=white"> Manual Results</a></li>
+                    <li><a href="/test-results.html"><img src="https://api.iconify.design/ic:outline-assessment.svg?color=white"> Online Test Results</a></li>
+                    <li><a href="/online-tests-admin.html"><img src="https://api.iconify.design/ic:outline-quiz.svg?color=white"> Create Online Tests</a></li>
+                    <li><a href="/teachers.html"><img src="https://api.iconify.design/ic:round-school.svg?color=white"> Teachers</a></li>
+                    <li><a href="/reports.html"><img src="https://api.iconify.design/ic:round-description.svg?color=white"> Reports</a></li>
+                    <li class="active"><a href="/send-message.html"><img src="https://api.iconify.design/ic:round-send.svg?color=white"> Send Message</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                 <p>© 2024 EduManage Pro</p>
+            </div>
+        </nav>
+
+        <!-- ================== MAIN CONTENT ================== -->
+        <main class="main-content">
+            <header class="header">
+                 <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                </div>
+            </header>
+            
+            <section class="page-content">
+                 <h1>Send Message / Notification</h1>
+                <div class="card">
+                    <h2>Compose Message</h2>
+                    <form id="send-message-form" class="basic-form">
+                        <input type="text" id="title" name="title" placeholder="Message Title" required class="full-width">
+                        <textarea id="body" name="body" placeholder="Enter your message here..." required class="full-width" rows="6"></textarea>
+                        
+                        <div class="input-group">
+                            <label for="recipientType">Send To:</label>
+                            <select id="recipientType" name="recipientType" required>
+                                <option value="all">All Students</option>
+                                <option value="batch">A Specific Batch</option>
+                                <option value="student">A Specific Student</option>
+                            </select>
+                        </div>
+
+                        <div id="recipient-id-selector" class="input-group" style="display: none;">
+                            <label for="recipientId">Select Batch/Student:</label>
+                            <select id="recipientId" name="recipientId">
+                                <!-- Options will be populated by JS -->
+                            </select>
+                        </div>
+                        
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/send-message.js"></script>
+</body>
+</html>

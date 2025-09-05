@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Test</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Specific styles for the test page */
+        body { background-color: #eef2f9; }
+        .test-container { max-width: 900px; margin: 40px auto; }
+        .test-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #fff; border-radius: 8px; box-shadow: var(--shadow); }
+        .timer { font-size: 24px; font-weight: 600; color: var(--red); }
+        .question-panel { margin-top: 20px; padding: 30px; background: #fff; border-radius: 8px; box-shadow: var(--shadow); }
+        .question-text { font-size: 20px; margin-bottom: 25px; }
+        .options-list { list-style-type: none; padding: 0; }
+        .options-list li { margin-bottom: 15px; }
+        .options-list input { margin-right: 10px; }
+        .test-navigation { display: flex; justify-content: space-between; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1 id="test-title">Loading Test...</h1>
+            <div id="timer" class="timer">00:00</div>
+        </div>
+        <div class="question-panel">
+            <h3 id="question-number">Question X of Y</h3>
+            <p id="question-text" class="question-text"></p>
+            <ul id="options-list" class="options-list"></ul>
+        </div>
+        <div class="test-navigation">
+            <button id="prev-btn" class="btn-primary">Previous</button>
+            <button id="next-btn" class="btn-primary">Next</button>
+            <button id="submit-btn" style="background-color: var(--green);">Submit Test</button>
+        </div>
+    </div>
+    <script src="/js/take-test.js"></script>
+</body>
+</html>

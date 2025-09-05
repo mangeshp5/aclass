@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduManage Pro</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ================== SIDEBAR ================== -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="https://i.imgur.com/eK1t7jC.png" alt="Logo" class="logo-icon">
+                    <span>Aniruddha Classes</span>
+                    <span class="version">v2.0</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+               
+                <ul>
+                    <li class="active"><a href="/dashboard.html"><img src="https://api.iconify.design/ic:round-dashboard.svg?color=white"> Dashboard</a></li>
+                    <li><a href="/students.html"><img src="https://api.iconify.design/ic:round-people.svg?color=white"> Students</a></li>
+                    <li><a href="/batches.html"><img src="https://api.iconify.design/ic:round-layers.svg?color=white"> Batch Management</a></li>
+                    <li><a href="attendance.html"><img src="https://api.iconify.design/ic:round-checklist.svg?color=white"> Attendance</a></li>
+                    <li><a href="/online-tests-admin.html"><img src="https://api.iconify.design/ic:outline-quiz.svg?color=white"> Online Tests</a></li>
+                    <li><a href="/fees.html"><img src="https://api.iconify.design/fa-solid:rupee-sign.svg?color=white"> Fee Management</a></li>
+                    <!-- ... -->
+<!-- <li><a href="/exams.html"><img src="https://api.iconify.design/ic:round-bar-chart.svg?color=white"> Manual Results</a></li> -->
+<li class="active"><a href="/test-results.html"><img src="https://api.iconify.design/ic:outline-assessment.svg?color=white"> Online Test Results</a></li>
+<li><a href="/online-tests-admin.html"><img src="https://api.iconify.design/ic:outline-quiz.svg?color=white"> Create Online Tests</a></li>
+<!-- ... --><li><a href="/send-message.html"><img src="https://api.iconify.design/ic:round-send.svg?color=white"> Send Message</a></li>
+ <!-- ... inside the admin sidebar <ul> ... -->
+
+<li><a href="upload-material.html"><img src="https://api.iconify.design/ic:round-folder.svg?color=white"> Study Materials</a></li>
+<!-- ================== ADD THESE TWO LINES ================== -->
+<li><a href="/payment-verifications.html"><img src="https://api.iconify.design/ic:round-verified-user.svg?color=white"> Payment Verifications</a></li>
+<li><a href="/upi-settings.html"><img src="https://api.iconify.design/ic:round-settings.svg?color=white"> UPI Settings</a></li>
+<!-- ========================================================== -->
+                    <li><a href="/teachers.html"><img src="https://api.iconify.design/ic:round-school.svg?color=white"> Teachers</a></li>
+                    <li><a href="/reports.html"><img src="https://api.iconify.design/ic:round-description.svg?color=white"> Reports</a></li>
+                </ul>
+            </div>
+             <div class="quick-stats-sidebar">
+                    <h4>Quick Stats</h4>
+                    <div class="stat-item"><span>Students</span><span id="qs-students">...</span></div>
+                    <div class="stat-item"><span>Batches</span><span id="qs-batches">...</span></div>
+                    <div class="stat-item"><span>Revenue</span><span id="qs-revenue">...</span></div>
+                </div>
+            <div class="sidebar-footer">
+                <p>EduManage Pro v2.0</p>
+                <p>© 2024 All rights reserved</p>
+            </div>
+        </nav>
+
+        <!-- ================== MAIN CONTENT ================== -->
+        <main class="main-content">
+            <!-- ================== HEADER ================== -->
+          <header class="header">
+    <div class="search-bar">
+        <img src="https://api.iconify.design/ic:round-search.svg?color=%23888">
+        <input type="text" placeholder="Search students, batches...">
+    </div>
+    <!-- The user-specific actions are now removed -->
+    <div class="header-actions">
+        <button class="icon-btn notification-btn">
+            <img src="https://api.iconify.design/ic:round-notifications.svg?color=%23555">
+            <span class="notification-badge">5</span>
+        </button>
+        <button class="icon-btn"><img src="https://api.iconify.design/ic:round-dark-mode.svg?color=%23555"></button>
+    </div>
+</header>
+
+            <!-- ================== DASHBOARD SECTION ================== -->
+            <section class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Welcome back, Admin! 👋</h1>
+                        <p>Here's what's happening at your coaching center today.</p>
+                    </div>
+                    <span class="date-display">Today</span>
+                </div>
+
+                <!-- STATS CARDS -->
+                <div class="stats-grid">
+                    <!-- Total Students -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <span>Total Students</span>
+                            <div class="icon-bg blue"><img src="https://api.iconify.design/ic:round-people.svg?color=white"></div>
+                        </div>
+                        <h2 id="total-students">...</h2>
+                        <p class="change positive" id="students-change">Loading...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="student-capacity-bar" style="width: 0%;"></div>
+                        </div>
+                        <p class="progress-label" id="student-capacity-label">Loading...</p>
+                    </div>
+                    <!-- Active Batches -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <span>Active Batches</span>
+                            <div class="icon-bg green"><img src="https://api.iconify.design/ic:round-layers.svg?color=white"></div>
+                        </div>
+                        <h2 id="active-batches">...</h2>
+                        <p class="change"><span class="status-dot green"></span> All running</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar green" style="width: 100%;"></div>
+                        </div>
+                        <p class="progress-label">100% operational</p>
+                    </div>
+                    <!-- Monthly Revenue -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <span>Monthly Revenue</span>
+                            <div class="icon-bg purple">Rs</div>
+                        </div>
+                        <h2 id="monthly-revenue">...</h2>
+                        <p class="change positive" id="revenue-change">Loading...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar purple" id="revenue-target-bar" style="width: 0%;"></div>
+                        </div>
+                        <p class="progress-label" id="revenue-target-label">Loading...</p>
+                    </div>
+                    <!-- Pending Fees -->
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <span>Pending Fees</span>
+                            <div class="icon-bg red"><img src="https://api.iconify.design/ic:round-error-outline.svg?color=white"></div>
+                        </div>
+                        <h2 id="pending-fees">...</h2>
+                        <p class="change negative" id="pending-fees-students">Loading...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar red" style="width: 100%;"></div>
+                        </div>
+                        <p class="progress-label">Needs attention</p>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <h3 class="section-title">Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <button class="action-card" onclick="window.location.href='/students.html'"><div class="icon-bg blue"><img src="https://api.iconify.design/ic:round-person-add.svg?color=white"></div><span>Add Student</span></button>
+                    <button class="action-card" onclick="window.location.href='/batches.html'"><div class="icon-bg green">+</div><span>Create Batch</span></button>
+                    <button class="action-card"><div class="icon-bg purple"><img src="https://api.iconify.design/ic:round-event-available.svg?color=white"></div><span>Take Attendance</span></button>
+                    <button class="action-card" onclick="window.location.href='/fees.html'"><div class="icon-bg yellow">Rs</div><span>Collect Fee</span></button>
+                    <button class="action-card" onclick="window.location.href='/send-message.html'"><div class="icon-bg indigo"><img src="https://api.iconify.design/ic:round-send.svg?color=white"></div><span>Send Message</span></button>
+                  
+                    <button class="action-card" onclick="window.location.href='/reports.html'"><div class="icon-bg pink"><img src="https://api.iconify.design/ic:round-assessment.svg?color=white"></div><span>Generate Report</span></button>
+                </div>
+
+                <!-- OVERVIEW & METRICS -->
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Attendance Overview</h3>
+                            <select class="filter-dropdown">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                            </select>
+                        </div>
+                        <div class="graph-placeholder">[Attendance Chart Area - Future Feature]</div>
+                    </div>
+                    <div class="overview-card">
+                        <h3 class="section-title">Performance Metrics</h3>
+                        <div class="metric-item">
+                            <div class="metric-label">
+                                <span>Average Attendance</span>
+                                <span id="avg-attendance">...</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar green" id="avg-attendance-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">
+                                <span>Fee Collection</span>
+                                <span id="fee-collection">...</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar blue" id="fee-collection-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript for this page -->
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

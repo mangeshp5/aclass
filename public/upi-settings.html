@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Settings - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ================== ADMIN SIDEBAR ================== -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="https://i.imgur.com/eK1t7jC.png" alt="Logo" class="logo-icon">
+                    <span>EduManage Pro</span><span class="version">v2.0</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <!-- Add all your other admin links here -->
+                    <li><a href="/dashboard.html">... Dashboard</a></li>
+                    <li><a href="/payment-verifications.html">... Payment Verifications</a></li>
+                    <!-- Make this the active link for this page -->
+                    <li class="active"><a href="/upi-settings.html"><img src="https://api.iconify.design/ic:round-settings.svg?color=white"> UPI Settings</a></li>
+                    <!-- etc. -->
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                 <p>© 2024 EduManage Pro</p>
+            </div>
+        </nav>
+
+        <!-- ================== MAIN CONTENT ================== -->
+        <main class="main-content">
+            <header class="header">
+                <h1>UPI Payment Settings</h1>
+            </header>
+            
+            <section class="page-content">
+                <div class="card">
+                    <h2>Set Your UPI Details</h2>
+                    <p>This information will be used to generate dynamic payment QR codes for students. Please ensure the details are correct.</p>
+                    <form id="upi-settings-form" class="basic-form">
+                        <div class="input-group">
+                            <label for="upiId">Your UPI ID</label>
+                            <input type="text" id="upiId" name="upiId" placeholder="e.g., your-vpa@oksbi" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="upiName">Your Display Name (Payee Name)</label>
+                            <input type="text" id="upiName" name="upiName" placeholder="e.g., EduManage Pro Classes" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </section>
+            <div id="notification-container" class="notification-container"></div>
+        </main>
+    </div>
+    <script src="/js/upi-settings.js"></script>
+</body>
+</html>
